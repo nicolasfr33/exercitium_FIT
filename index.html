@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="royal-purple">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Exercitium OS 13.0 - O aplicativo definitivo de transformação física.">
+    <meta name="author" content="Nicolas">
+    <title>👑 Exercitium OS 13.0: ULTIMATE</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. SISTEMA DE TEMAS E VARIÁVEIS (CSS VARIABLES)
+           ========================================================================== */
+        
+        /* Tema Padrão: ROYAL PURPLE (Preto e Roxo) */
+        :root {
+            --bg-body: #050505;
+            --bg-card: #0f0f0f;
+            --bg-nav: #141414;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            
+            --primary-color: #9d00ff; /* Roxo Neon */
+            --secondary-color: #6200ea; /* Roxo Escuro */
+            --accent-color: #d500f9; /* Roxo Claro */
+            
+            --success-color: #00e676;
+            --danger-color: #ff1744;
+            --warning-color: #ffea00;
+            --info-color: #2979ff;
+            
+            --shadow-intensity: 0 0 25px rgba(157, 0, 255, 0.2);
+            --border-radius: 16px;
+            --nav-height: 70px;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* Tema: NEON RED (Preto e Vermelho) */
+        [data-theme="neon-red"] {
+            --bg-body: #000000;
+            --bg-card: #0a0a0a;
+            --bg-nav: #111111;
+            --text-main: #f0f0f0;
+            --text-muted: #888888;
+            
+            --primary-color: #ff0000;
+            --secondary-color: #8b0000;
+            --accent-color: #ff4d4d;
+            
+            --shadow-intensity: 0 0 25px rgba(255, 0, 0, 0.25);
+        }
+
+        /* Tema: CYBER BLUE (Preto e Azul) */
+        [data-theme="cyber-blue"] {
+            --bg-body: #02020a;
+            --bg-card: #050514;
+            --bg-nav: #0a0a1f;
+            --text-main: #e0f7fa;
+            --text-muted: #5c6bc0;
+            
+            --primary-color: #00d4ff;
+            --secondary-color: #0066cc;
+            --accent-color: #00ffff;
+            
+            --shadow-intensity: 0 0 25px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Tema: MATRIX GREEN (Preto e Verde) */
+        [data-theme="matrix-green"] {
+            --bg-body: #000800;
+            --bg-card: #001100;
+            --bg-nav: #001a00;
+            --text-main: #00ff41;
+            --text-muted: #008f11;
+            
+            --primary-color: #00ff00;
+            --secondary-color: #003300;
+            --accent-color: #ccffcc;
+            
+            --success-color: #00ff41;
+            
+            --shadow-intensity: 0 0 20px rgba(0, 255, 0, 0.15);
+        }
+
+        /* Tema: MONOCHROME (Preto e Branco) */
+        [data-theme="monochrome"] {
+            --bg-body: #000000;
+            --bg-card: #111111;
+            --bg-nav: #222222;
+            --text-main: #ffffff;
+            --text-muted: #999999;
+            
+            --primary-color: #ffffff;
+            --secondary-color: #666666;
+            --accent-color: #dddddd;
+            
+            --shadow-intensity: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tema: LIGHT MODE (Branco e Preto) - Invertido */
+        [data-theme="light-mode"] {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-nav: #ffffff;
+            --text-main: #1c1e21;
+            --text-muted: #606770;
+            
+            --primary-color: #1877f2;
+            --secondary-color: #166fe5;
+            --accent-color: #e7f3ff;
+            
+            --shadow-intensity: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ==========================================================================
+           2. RESET E ESTILOS GERAIS
+           ========================================================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-body);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+
+        /* Tipografia */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        button {
+            cursor: pointer;
+            font-family: var(--font-family);
+        }
+
+        /* ==========================================================================
+           3. LAYOUT E CONTAINER PRINCIPAL
+           ========================================================================== */
+
+        .app-wrapper {
+            width: 100%;
+            max-width: 1000px; /* Largura máxima profissional */
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px; /* Espaço para navegação inferior em mobile se houvesse, ou apenas respiro */
+        }
+
+        /* Header Fixo */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(var(--bg-body), 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .header-actions button:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--primary-color);
+            transform: rotate(15deg);
+        }
+
+        /* ==========================================================================
+           4. SPLASH SCREEN (TELA INICIAL)
+           ========================================================================== */
+
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-body);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s;
+        }
+
+        .splash-logo {
+            font-size: 5rem;
+            color: var(--primary-color);
+            animation: float 3s ease-in-out infinite;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px var(--primary-color));
+        }
+
+        .splash-title {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .splash-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn-enter {
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-enter:active {
+            transform: scale(0.95);
+        }
+
+        /* Animação de Flutuação */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ==========================================================================
+           5. NAVEGAÇÃO (TABS) - MOBILE FIRST
+           ========================================================================== */
+
+        .nav-tabs {
+            display: flex;
+            overflow-x: auto;
+            background-color: var(--bg-nav);
+            padding: 10px 5px;
+            gap: 10px;
+            position: sticky;
+            top: 70px; /* Logo abaixo do header */
+            z-index: 900;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            /* Esconde scrollbar mas permite scroll */
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+        }
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn i {
+            font-size: 1rem;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* ==========================================================================
+           6. COMPONENTES: CARDS, MODALS, INPUTS
+           ========================================================================== */
+
+        /* Cards Principais */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.03);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--primary-color);
+            opacity: 0.7;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-intensity);
+            border-color: var(--primary-color);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Botões Gerais */
+        .btn-action {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background-color: var(--bg-nav);
+            color: var(--text-main);
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-action.primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-action:hover {
+            filter: brightness(1.2);
+        }
+
+        /* Inputs */
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: var(--font-family);
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Checkbox Customizado */
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            flex-grow: 1;
+        }
+
+        .custom-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--text-muted);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .checkbox-input {
+            display: none;
+        }
+
+        .checkbox-input:checked + .custom-checkbox {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .custom-checkbox i {
+            color: black;
+            font-size: 14px;
+            display: none;
+        }
+
+        .checkbox-input:checked + .custom-checkbox i {
+            display: block;
+        }
+
+        .exercise-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-left: 36px; /* Alinha com o texto do label */
+            display: block;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none; /* JS controla isso */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-container {
+            background-color: var(--bg-card);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           7. SEÇÕES ESPECÍFICAS (DASHBOARD, TREINO, ETC)
+           ========================================================================== */
+
+        /* Container de Conteúdo das Abas */
+        .tab-content {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background-color: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* XP Bar */
+        .xp-container {
+            background-color: #222;
+            height: 10px;
+            border-radius: 5px;
+            margin: 10px 0 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            width: 0%;
+            transition: width 1s ease-in-out;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        /* Seletor de Tema (Modal) */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .theme-option {
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background-color: rgba(255,255,255,0.05);
+            transition: all 0.2s;
+        }
+
+        .theme-option:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-option.active-theme {
+            border-color: var(--primary-color);
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .theme-preview {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin: 0 auto 10px auto;
+            border: 2px solid white;
+        }
+
+        /* Treino - Seletor de Nível */
+        .level-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .btn-level {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--text-muted);
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 700;
+            min-width: 100px;
+        }
+
+        .btn-level.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Timer de Descanso */
+        .timer-widget {
+            background-color: var(--bg-nav);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid var(--primary-color);
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Citações */
+        .quote-box {
+            font-style: italic;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 20px;
+            border-left: 3px solid var(--accent-color);
+            background-color: rgba(255,255,255,0.02);
+            margin-bottom: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Responsividade Extrema */
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .app-wrapper {
+                padding: 20px;
+            }
+            .nav-tabs {
+                border-radius: 10px;
+                margin: 0 20px;
+                justify-content: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <i class="fas fa-crown splash-logo"></i>
+        <h1 class="splash-title">EXERCITIUM</h1>
+        <p class="splash-subtitle">OS 13.0 ULTIMATE EDITION</p>
+        
+        <button class="btn-enter" id="btn-enter-app">
+            <i class="fas fa-play"></i> Iniciar Transformação
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="daily-question-modal">
+        <div class="modal-container">
+            <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 20px;">
+                <i class="fas fa-brain"></i> Checkpoint Mental
+            </h2>
+            <div class="quote-box" id="daily-question-text">
+                Carregando pergunta...
+            </div>
+            <button class="btn-action primary" onclick="closeModal('daily-question-modal')">
+                Responder e Acessar App
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="theme-modal">
+        <div class="modal-container">
+            <button class="close-modal" onclick="closeModal('theme-modal')">&times;</button>
+            <h2><i class="fas fa-palette"></i> Personalizar Sistema</h2>
+            <p style="margin-bottom: 20px;">Escolha a paleta de cores da sua interface:</p>
+            
+            <div class="theme-grid">
+                <div class="theme-option active-theme" onclick="setTheme('royal-purple')">
+                    <div class="theme-preview" style="background: linear-gradient(45deg, black, #9d00ff);"></div>
+                    <p>Royal Purple</p>
+                </div>
+                <div class="theme-option" onclick="setTheme('neon-red')">
+                    <div class="theme-preview" style="background: linear-gradient(45deg, black, red);"></div>
+                    <p>Neon Red</p>
+                </div>
+                <div class="theme-option" onclick="setTheme('cyber-blue')">
+                    <div class="theme-preview" style="background: linear-gradient(45deg, black, cyan);"></div>
+                    <p>Cyber Blue</p>
+                </div>
+                <div class="theme-option" onclick="setTheme('matrix-green')">
+                    <div class="theme-preview" style="background: linear-gradient(45deg, black, lime);"></div>
+                    <p>Matrix Green</p>
+                </div>
+                <div class="theme-option" onclick="setTheme('monochrome')">
+                    <div class="theme-preview" style="background: linear-gradient(45deg, black, white);"></div>
+                    <p>Dark Mono</p>
+                </div>
+                <div class="theme-option" onclick="setTheme('light-mode')">
+                    <div class="theme-preview" style="background: linear-gradient(45deg, white, #ccc);"></div>
+                    <p>Light Mode</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-wrapper" id="app-content" style="opacity: 0; pointer-events: none;"> <header class="app-header">
+            <div class="header-logo">
+                <i class="fas fa-dumbbell"></i> EXERCITIUM
+            </div>
+            <div class="header-actions">
+                <button onclick="openModal('theme-modal')"><i class="fas fa-palette"></i></button>
+                <button onclick="toggleSound()"><i class="fas fa-volume-up" id="sound-icon"></i></button>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('dashboard')">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </button>
+            <button class="tab-btn" onclick="switchTab('workout')">
+                <i class="fas fa-fire"></i> Treinos
+            </button>
+            <button class="tab-btn" onclick="switchTab('diet')">
+                <i class="fas fa-apple-alt"></i> Dieta
+            </button>
+            <button class="tab-btn" onclick="switchTab('custom')">
+                <i class="fas fa-tools"></i> Custom
+            </button>
+            <button class="tab-btn" onclick="switchTab('metrics')">
+                <i class="fas fa-ruler"></i> Métricas
+            </button>
+            <button class="tab-btn" onclick="switchTab('goals')">
+                <i class="fas fa-bullseye"></i> Metas 90D
+            </button>
+        </nav>
+
+        <div id="tab-dashboard" class="tab-content active">
+            <div class="quote-box" id="motivational-quote">
+                "A dor que você sente hoje é a força que você sentirá amanhã."
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-user-astronaut"></i> Status do Jogador</h3>
+                    <span id="player-level" style="color: var(--primary-color); font-weight: bold;">Nível 1</span>
+                </div>
+                <div class="xp-container">
+                    <div class="xp-fill" id="xp-bar" style="width: 5%;"></div>
+                </div>
+                <p style="text-align: right; font-size: 0.8rem;"><span id="current-xp">50</span> / 1000 XP</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-calendar-check" style="color: var(--accent-color);"></i>
+                        <div class="stat-value" id="days-count">1</div>
+                        <div class="stat-label">Dias</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-double" style="color: var(--success-color);"></i>
+                        <div class="stat-value" id="workouts-count">0</div>
+                        <div class="stat-label">Treinos</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-glass-water" style="color: var(--info-color);"></i>
+                        <div class="stat-value" id="water-count">0</div>
+                        <div class="stat-label">Copos H2O</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-weight" style="color: var(--warning-color);"></i>
+                        <div class="stat-value" id="current-weight-display">--</div>
+                        <div class="stat-label">Kg Atual</div>
+                    </div>
+                </div>
+
+                <button class="btn-action primary" onclick="addWater()">
+                    <i class="fas fa-plus"></i> Registrar Água (250ml)
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-chart-line"></i> Projeção de Perda</h3>
+                </div>
+                <div style="height: 150px; display: flex; align-items: flex-end; justify-content: space-between; padding: 10px;">
+                    <div style="width: 10%; height: 90%; background: #333; border-radius: 4px;"></div>
+                    <div style="width: 10%; height: 85%; background: #333; border-radius: 4px;"></div>
+                    <div style="width: 10%; height: 80%; background: #333; border-radius: 4px;"></div>
+                    <div style="width: 10%; height: 70%; background: var(--secondary-color); border-radius: 4px;"></div>
+                    <div style="width: 10%; height: 60%; background: var(--primary-color); border-radius: 4px; box-shadow: 0 0 10px var(--primary-color);"></div>
+                    <div style="width: 10%; height: 50%; background: #222; border-radius: 4px; border: 1px dashed #555;"></div>
+                    <div style="width: 10%; height: 40%; background: #222; border-radius: 4px; border: 1px dashed #555;"></div>
+                </div>
+                <p style="text-align: center; font-size: 0.8rem; margin-top: 10px;">Semana 1 a 7 (Estimativa)</p>
+            </div>
+        </div>
+
+        <div id="tab-workout" class="tab-content">
+            
+            <div class="timer-widget">
+                <p>Descanso entre Séries</p>
+                <div class="timer-display" id="timer-display">00:00</div>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+                    <button class="btn-level" onclick="startTimer(30)">30s</button>
+                    <button class="btn-level" onclick="startTimer(60)">60s</button>
+                    <button class="btn-level" onclick="startTimer(90)">90s</button>
+                    <button class="btn-level" style="border-color: var(--danger-color); color: var(--danger-color);" onclick="resetTimer()">Parar</button>
+                </div>
+            </div>
+
+            <div class="level-selector">
+                <button class="btn-level active" onclick="filterWorkout('easy')" id="btn-easy">FÁCIL</button>
+                <button class="btn-level" onclick="filterWorkout('medium')" id="btn-medium">MÉDIO</button>
+                <button class="btn-level" onclick="filterWorkout('hard')" id="btn-hard">EXTREMO</button>
+            </div>
+
+            <div id="workout-container">
+                </div>
+        </div>
+
+        <div id="tab-diet" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-utensils"></i> Protocolo Nutricional</h3>
+                </div>
+                <p style="margin-bottom: 20px;">Selecione seu nível de restrição calórica.</p>
+                
+                <div class="level-selector">
+                    <button class="btn-level active" onclick="renderDiet('balanced')">EQUILIBRADA</button>
+                    <button class="btn-level" onclick="renderDiet('lowcarb')">LOW CARB</button>
+                    <button class="btn-level" onclick="renderDiet('extreme')">EXTREMA (Secar)</button>
+                </div>
+
+                <div id="diet-container">
+                    </div>
+            </div>
+        </div>
+
+        <div id="tab-custom" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-hammer"></i> Construtor de Treino</h3>
+                </div>
+                <p>Selecione exercícios da lista para criar sua rotina personalizada hoje.</p>
+                <br>
+                <div style="background-color: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                    <h4>Resumo:</h4>
+                    <p>Exercícios: <span id="custom-count" style="color: var(--primary-color); font-weight: bold;">0</span></p>
+                    <p>Calorias Estimadas: <span id="custom-cals" style="color: var(--success-color); font-weight: bold;">0 Kcal</span></p>
+                </div>
+
+                <div id="custom-exercise-list">
+                    </div>
+            </div>
+        </div>
+
+        <div id="tab-metrics" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-ruler-combined"></i> Dados Corporais</h3>
+                </div>
+                
+                <label>Peso Atual (kg)</label>
+                <input type="number" id="input-weight" placeholder="Ex: 85.5">
+                
+                <label>Altura (cm)</label>
+                <input type="number" id="input-height" placeholder="Ex: 175">
+                
+                <label>Cintura (cm)</label>
+                <input type="number" id="input-waist" placeholder="Opcional">
+
+                <button class="btn-action primary" onclick="calculateMetrics()">
+                    <i class="fas fa-calculator"></i> Calcular e Salvar
+                </button>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px dashed rgba(255,255,255,0.1);">
+                    <h4>Resultados:</h4>
+                    <p>IMC: <span id="result-bmi" style="color: var(--accent-color); font-size: 1.2rem;">--</span></p>
+                    <p>Classificação: <span id="result-class">--</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-goals" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-flag-checkered"></i> Metas 90 Dias</h3>
+                </div>
+                
+                <label>Peso Alvo (kg)</label>
+                <input type="number" id="goal-weight" placeholder="Onde quer chegar?">
+                
+                <label>Motivação Principal</label>
+                <textarea style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 10px; border-radius: 10px;" rows="3" placeholder="Por que você começou?"></textarea>
+
+                <button class="btn-action primary" onclick="saveGoals()">
+                    <i class="fas fa-save"></i> Definir Pacto
+                </button>
+            </div>
+        </div>
+
+    </div> <script>
+        // --- 1. DADOS DE TREINO HARDCODED (O GRANDE VOLUME DE DADOS) ---
+        const workoutsDB = {
+            easy: [
+                { day: 'Segunda', focus: 'Corpo Inteiro A', exercises: [
+                    { name: 'Agachamento Livre', sets: 3, reps: '12-15', rest: '60s' },
+                    { name: 'Flexão de Braço (Joelhos)', sets: 3, reps: '8-10', rest: '60s' },
+                    { name: 'Prancha Frontal', sets: 3, reps: '20s', rest: '45s' },
+                    { name: 'Polichinelos', sets: 3, reps: '30s', rest: '45s' }
+                ]},
+                { day: 'Terça', focus: 'Cardio Leve & Core', exercises: [
+                    { name: 'Caminhada Rápida (Simulada)', sets: 1, reps: '15 min', rest: '-' },
+                    { name: 'Abdominal Supra', sets: 3, reps: '15', rest: '45s' },
+                    { name: 'Elevação Pélvica', sets: 3, reps: '15', rest: '45s' }
+                ]},
+                { day: 'Quarta', focus: 'Descanso Ativo', exercises: [
+                    { name: 'Alongamento Geral', sets: 1, reps: '10 min', rest: '-' },
+                    { name: 'Mobilidade de Quadril', sets: 2, reps: '10 cada', rest: '-' }
+                ]},
+                { day: 'Quinta', focus: 'Corpo Inteiro B', exercises: [
+                    { name: 'Afundo Estático', sets: 3, reps: '10 cada', rest: '60s' },
+                    { name: 'Remada na Porta/Mesa', sets: 3, reps: '12', rest: '60s' },
+                    { name: 'Tríceps Banco', sets: 3, reps: '10', rest: '60s' }
+                ]},
+                { day: 'Sexta', focus: 'Cardio & Abs', exercises: [
+                    { name: 'Corrida Estacionária', sets: 4, reps: '1 min', rest: '1 min' },
+                    { name: 'Abdominal Infra', sets: 3, reps: '12', rest: '45s' },
+                    { name: 'Superman (Lombar)', sets: 3, reps: '12', rest: '45s' }
+                ]},
+                { day: 'Sábado', focus: 'Desafio Flexibilidade', exercises: [
+                    { name: 'Yoga Básico (Sun Salutation)', sets: 5, reps: 'Fluxo', rest: '30s' },
+                    { name: 'Alongamento Posterior', sets: 3, reps: '30s', rest: '-' }
+                ]},
+                { day: 'Domingo', focus: 'Descanso Total', exercises: [
+                    { name: 'Sono Reparador', sets: 1, reps: '8 horas', rest: '-' }
+                ]}
+            ],
+            medium: [
+                { day: 'Segunda', focus: 'Empurrar (Push)', exercises: [
+                    { name: 'Flexão de Braço', sets: 4, reps: '12-15', rest: '60s' },
+                    { name: 'Flexão Diamante', sets: 3, reps: '8-10', rest: '60s' },
+                    { name: 'Elevação Lateral (Garrafas)', sets: 4, reps: '15', rest: '45s' },
+                    { name: 'Tríceps Banco', sets: 4, reps: '15', rest: '45s' }
+                ]},
+                { day: 'Terça', focus: 'Pernas (Legs)', exercises: [
+                    { name: 'Agachamento (Mochila)', sets: 4, reps: '15-20', rest: '90s' },
+                    { name: 'Afundo Passada', sets: 3, reps: '12 cada', rest: '60s' },
+                    { name: 'Agachamento Sumô', sets: 3, reps: '15', rest: '60s' },
+                    { name: 'Panturrilha em Pé', sets: 5, reps: '20', rest: '30s' }
+                ]},
+                { day: 'Quarta', focus: 'Puxar (Pull) & Abs', exercises: [
+                    { name: 'Remada Curvada (Mochila)', sets: 4, reps: '12-15', rest: '60s' },
+                    { name: 'Rosca Direta (Mochila)', sets: 4, reps: '12', rest: '45s' },
+                    { name: 'Prancha Frontal', sets: 4, reps: '45s', rest: '45s' },
+                    { name: 'Russian Twist', sets: 3, reps: '20', rest: '30s' }
+                ]},
+                { day: 'Quinta', focus: 'HIIT Cardio', exercises: [
+                    { name: 'Burpees', sets: 10, reps: '30s', rest: '30s' },
+                    { name: 'Mountain Climbers', sets: 4, reps: '45s', rest: '15s' },
+                    { name: 'Polichinelos', sets: 4, reps: '1 min', rest: '30s' }
+                ]},
+                { day: 'Sexta', focus: 'Full Body Metabólico', exercises: [
+                    { name: 'Thrusters (Agacha + Press)', sets: 4, reps: '12', rest: '60s' },
+                    { name: 'Flexão Aranha', sets: 3, reps: '10', rest: '60s' },
+                    { name: 'Abdominal Bicicleta', sets: 3, reps: '30', rest: '30s' }
+                ]},
+                { day: 'Sábado', focus: 'Core & Mobilidade', exercises: [
+                    { name: 'Prancha Lateral', sets: 3, reps: '30s cada', rest: '30s' },
+                    { name: 'Abdominal Canivete', sets: 3, reps: '12', rest: '45s' },
+                    { name: 'Mobilidade Torácica', sets: 3, reps: '10', rest: '-' }
+                ]},
+                { day: 'Domingo', focus: 'Caminhada Longa', exercises: [
+                    { name: 'Caminhada', sets: 1, reps: '45-60 min', rest: '-' }
+                ]}
+            ],
+            hard: [
+                { day: 'Segunda', focus: 'Peito & Tríceps (Destruição)', exercises: [
+                    { name: 'Flexão Declinada (Pés altos)', sets: 4, reps: 'Falha', rest: '60s' },
+                    { name: 'Flexão Explosiva (Palmada)', sets: 4, reps: '8-10', rest: '90s' },
+                    { name: 'Tríceps Banco (Pés altos)', sets: 4, reps: '15-20', rest: '45s' },
+                    { name: 'Flexão Diamante', sets: 3, reps: 'Falha', rest: '45s' }
+                ]},
+                { day: 'Terça', focus: 'Pernas Força', exercises: [
+                    { name: 'Agachamento Búlgaro', sets: 4, reps: '10 cada', rest: '90s' },
+                    { name: 'Agachamento Pistol (Assistido)', sets: 3, reps: '6-8 cada', rest: '90s' },
+                    { name: 'Jump Squats', sets: 4, reps: '15', rest: '60s' },
+                    { name: 'Wall Sit (Cadeira)', sets: 3, reps: 'Max Tempo', rest: '60s' }
+                ]},
+                { day: 'Quarta', focus: 'Costas & Bíceps', exercises: [
+                    { name: 'Barra Fixa (Se tiver) ou Remada Unilateral Pesada', sets: 5, reps: '8-12', rest: '90s' },
+                    { name: 'Remada Invertida (Mesa)', sets: 4, reps: '12', rest: '60s' },
+                    { name: 'Rosca Direta Isometria', sets: 3, reps: '30s', rest: '30s' },
+                    { name: 'Rosca Martelo (Mochila)', sets: 4, reps: '12', rest: '45s' }
+                ]},
+                { day: 'Quinta', focus: 'Ombros & Trapézio', exercises: [
+                    { name: 'Flexão Pike (Ombros)', sets: 4, reps: '10-12', rest: '60s' },
+                    { name: 'Elevação Lateral', sets: 4, reps: '20 (Drop-set)', rest: '30s' },
+                    { name: 'Handstand Hold (Bananeira)', sets: 3, reps: 'Max Tempo', rest: '90s' }
+                ]},
+                { day: 'Sexta', focus: 'HIIT Mortal (Tabata)', exercises: [
+                    { name: 'Burpees', sets: 8, reps: '20s ON / 10s OFF', rest: '-' },
+                    { name: 'High Knees', sets: 8, reps: '20s ON / 10s OFF', rest: '-' },
+                    { name: 'Squat Jumps', sets: 8, reps: '20s ON / 10s OFF', rest: '-' }
+                ]},
+                { day: 'Sábado', focus: 'Core de Aço', exercises: [
+                    { name: 'Dragon Flag (Negativa)', sets: 3, reps: '5', rest: '90s' },
+                    { name: 'Hollow Body Hold', sets: 4, reps: '45s', rest: '45s' },
+                    { name: 'Abdominal V-Up', sets: 4, reps: '15', rest: '45s' },
+                    { name: 'Prancha com Peso', sets: 3, reps: 'Max Tempo', rest: '60s' }
+                ]},
+                { day: 'Domingo', focus: 'Recuperação Ativa', exercises: [
+                    { name: 'Mobilidade Completa', sets: 1, reps: '20 min', rest: '-' },
+                    { name: 'Banho Gelado (Opcional)', sets: 1, reps: '3 min', rest: '-' }
+                ]}
+            ]
+        };
+
+        // Dados de Dieta
+        const dietDB = {
+            balanced: [
+                { meal: 'Café da Manhã', food: 'Ovos mexidos (3), Pão Integral (2 fatias), Fruta' },
+                { meal: 'Almoço', food: 'Peito de Frango (150g), Arroz Integral (100g), Feijão (1 concha), Salada' },
+                { meal: 'Lanche', food: 'Iogurte Natural, Aveia, Whey Protein (opcional)' },
+                { meal: 'Jantar', food: 'Peixe ou Patinho Moído (150g), Batata Doce (100g), Legumes' }
+            ],
+            lowcarb: [
+                { meal: 'Café da Manhã', food: 'Omelete (3 ovos) com Queijo e Espinafre' },
+                { meal: 'Almoço', food: 'Sobrecoxa de Frango (2), Brócolis, Couve-Flor, Salada Verde com Azeite' },
+                { meal: 'Lanche', food: 'Mix de Castanhas (30g), Queijo Coalho' },
+                { meal: 'Jantar', food: 'Carne Moída (200g) com Abobrinha, Salada de Tomate' }
+            ],
+            extreme: [
+                { meal: 'Jejum', food: 'Café preto sem açúcar, Água (Manhã)' },
+                { meal: 'Almoço', food: 'Peito de Frango Grelhado (200g), Salada de Folhas à vontade' },
+                { meal: 'Lanche', food: 'Ovos Cozidos (2)' },
+                { meal: 'Jantar', food: 'Sopa de Legumes leves (sem batata) com Frango desfiado' }
+            ]
+        };
+
+        // Dados de Exercícios Customizáveis (Custom Builder)
+        const customExercisesDB = [
+            { id: 'c1', name: 'Burpees', cal: 10 },
+            { id: 'c2', name: 'Polichinelos', cal: 8 },
+            { id: 'c3', name: 'Agachamento', cal: 5 },
+            { id: 'c4', name: 'Flexão', cal: 4 },
+            { id: 'c5', name: 'Pular Corda', cal: 12 },
+            { id: 'c6', name: 'Prancha', cal: 3 },
+            { id: 'c7', name: 'Corrida', cal: 11 },
+            { id: 'c8', name: 'Mountain Climber', cal: 9 }
+        ];
+
+        // Perguntas Diárias
+        const dailyQuestions = [
+            "Qual é a sua maior motivação hoje?",
+            "Você bebeu água suficiente ontem?",
+            "Como você descreveria seu nível de energia agora (1-10)?",
+            "Qual hábito ruim você quer eliminar hoje?",
+            "Você dormiu bem essa noite?",
+            "Qual o foco do seu treino de hoje?",
+            "Você está sentindo alguma dor muscular?",
+            "Qual sua meta de peso para o final do mês?",
+            "Você comeu vegetais hoje?",
+            "O que você fará para relaxar após o treino?"
+        ];
+
+        // --- VARIÁVEIS DE ESTADO ---
+        let currentXP = 0;
+        let waterIntake = 0;
+        let daysStreak = 1;
+        let workoutsCompleted = 0;
+        let timerInterval;
+        let timeRemaining = 0;
+        let customSelection = [];
+
+        // --- FUNÇÕES DE INICIALIZAÇÃO ---
+        
+        window.onload = function() {
+            loadData();
+            setupCustomList();
+            
+            // Exibir Pergunta Diária Aleatória
+            const randomQ = dailyQuestions[Math.floor(Math.random() * dailyQuestions.length)];
+            document.getElementById('daily-question-text').innerText = randomQ;
+            openModal('daily-question-modal');
+
+            // Renderizar treino inicial (Fácil)
+            filterWorkout('easy');
+            
+            // Renderizar dieta inicial (Balanced)
+            renderDiet('balanced');
+        };
+
+        // Entrar no App (Splash Screen)
+        document.getElementById('btn-enter-app').addEventListener('click', () => {
+            const splash = document.getElementById('splash-screen');
+            const app = document.getElementById('app-content');
+            
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.style.display = 'none';
+                app.style.opacity = '1';
+                app.style.pointerEvents = 'all';
+            }, 600);
+        });
+
+        // --- SISTEMA DE ABAS ---
+        window.switchTab = function(tabId) {
+            // Remove active de todos botões e conteúdos
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Adiciona active ao alvo (precisa encontrar o botão correto pelo onclick)
+            // Simplificação: pega o botão pelo texto ou índice, mas aqui vamos iterar
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                if(btn.getAttribute('onclick').includes(tabId)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            document.getElementById('tab-' + tabId).classList.add('active');
+        };
+
+        // --- SISTEMA DE TREINO ---
+        window.filterWorkout = function(level) {
+            // Atualizar botões
+            document.querySelectorAll('#tab-workout .btn-level').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + level).classList.add('active');
+
+            const container = document.getElementById('workout-container');
+            container.innerHTML = '';
+
+            const data = workoutsDB[level];
+            
+            data.forEach((dayData, index) => {
+                let exercisesHtml = '';
+                dayData.exercises.forEach((ex, i) => {
+                    const uniqueId = `ex-${level}-${index}-${i}`;
+                    exercisesHtml += `
+                        <div class="checkbox-wrapper">
+                            <label class="checkbox-label" for="${uniqueId}">
+                                <input type="checkbox" id="${uniqueId}" class="checkbox-input" onchange="checkExercise(this)">
+                                <div class="custom-checkbox"><i class="fas fa-check"></i></div>
+                                <div>
+                                    <strong>${ex.name}</strong>
+                                    <span class="exercise-info">${ex.sets} séries x ${ex.reps} | Descanso: ${ex.rest}</span>
+                                </div>
+                            </label>
+                        </div>
+                    `;
+                });
+
+                const cardHtml = `
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">${dayData.day} <small style="font-size: 0.8rem; margin-left: 10px; color: var(--accent-color);">(${dayData.focus})</small></h3>
+                        </div>
+                        ${exercisesHtml}
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        };
+
+        window.checkExercise = function(checkbox) {
+            if(checkbox.checked) {
+                addXP(10);
+                saveData();
+            } else {
+                addXP(-10); // Remove XP se desmarcar
+                saveData();
+            }
+        };
+
+        // --- SISTEMA DE DIETA ---
+        window.renderDiet = function(type) {
+            // Atualizar botões visualmente (lógica simplificada)
+            const buttons = document.querySelectorAll('#tab-diet .btn-level');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            // Adicionar active ao clicado (passado via this seria melhor, mas vamos simplificar)
+            // Aqui não temos referência direta ao botão clicado sem passar 'this', 
+            // então vamos apenas renderizar. (Melhoria futura: passar 'this')
+
+            const container = document.getElementById('diet-container');
+            container.innerHTML = '';
+
+            const data = dietDB[type];
+            data.forEach(item => {
+                container.innerHTML += `
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 10px; border-left: 3px solid var(--success-color);">
+                        <h4 style="color: var(--success-color); margin-bottom: 5px;">${item.meal}</h4>
+                        <p>${item.food}</p>
+                    </div>
+                `;
+            });
+        };
+
+        // --- CUSTOM BUILDER ---
+        function setupCustomList() {
+            const list = document.getElementById('custom-exercise-list');
+            customExercisesDB.forEach(ex => {
+                list.innerHTML += `
+                    <div class="checkbox-wrapper">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="checkbox-input" onchange="toggleCustom('${ex.id}', ${ex.cal})">
+                            <div class="custom-checkbox"><i class="fas fa-plus"></i></div>
+                            <div>
+                                <strong>${ex.name}</strong>
+                                <span class="exercise-info">~${ex.cal} kcal/min</span>
+                            </div>
+                        </label>
+                    </div>
+                `;
+            });
+        }
+
+        window.toggleCustom = function(id, cal) {
+            // Lógica simples de soma
+            const index = customSelection.indexOf(cal);
+            if(index === -1) {
+                customSelection.push(cal);
+            } else {
+                customSelection.splice(index, 1);
+            }
+            
+            updateCustomSummary();
+        };
+
+        function updateCustomSummary() {
+            const count = customSelection.length;
+            // Estimativa: média de 10 min por exercício selecionado
+            const totalCal = customSelection.reduce((a, b) => a + (b * 10), 0); 
+
+            document.getElementById('custom-count').innerText = count;
+            document.getElementById('custom-cals').innerText = totalCal + ' Kcal';
+        }
+
+        // --- SISTEMA DE XP E STATUS ---
+        function addXP(amount) {
+            currentXP += amount;
+            if(currentXP < 0) currentXP = 0;
+            
+            // Lógica de Nível
+            const level = Math.floor(currentXP / 1000) + 1;
+            const xpInLevel = currentXP % 1000;
+            const percentage = (xpInLevel / 1000) * 100;
+
+            document.getElementById('current-xp').innerText = currentXP;
+            document.getElementById('player-level').innerText = "Nível " + level;
+            document.getElementById('xp-bar').style.width = percentage + "%";
+            
+            saveData();
+        }
+
+        window.addWater = function() {
+            waterIntake++;
+            document.getElementById('water-count').innerText = waterIntake;
+            addXP(5); // Beber água dá XP!
+            saveData();
+        };
+
+        // --- TIMER ---
+        window.startTimer = function(seconds) {
+            clearInterval(timerInterval);
+            timeRemaining = seconds;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if(timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    playBeep(); // Tocar som
+                    alert("Tempo Esgotado! Volte para a série.");
+                }
+            }, 1000);
+        };
+
+        window.resetTimer = function() {
+            clearInterval(timerInterval);
+            timeRemaining = 0;
+            updateTimerDisplay();
+        };
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeRemaining / 60).toString().padStart(2, '0');
+            const s = (timeRemaining % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${m}:${s}`;
+        }
+
+        // --- SISTEMA DE SOM ---
+        let soundEnabled = true;
+        window.toggleSound = function() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? "fas fa-volume-up" : "fas fa-volume-mute";
+        };
+
+        function playBeep() {
+            if(!soundEnabled) return;
+            // Simples oscilador de áudio
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, ctx.currentTime);
+            osc.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.5);
+        }
+
+        // --- SISTEMA DE TEMA ---
+        window.openModal = function(id) {
+            document.getElementById(id).classList.add('active');
+        };
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.remove('active');
+        };
+
+        window.setTheme = function(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            
+            // Atualizar UI dos cards de tema
+            document.querySelectorAll('.theme-option').forEach(opt => opt.classList.remove('active-theme'));
+            event.currentTarget.classList.add('active-theme');
+            
+            localStorage.setItem('exercitium_theme', themeName);
+        };
+
+        // --- MÉTRICAS E METAS ---
+        window.calculateMetrics = function() {
+            const w = parseFloat(document.getElementById('input-weight').value);
+            const h = parseFloat(document.getElementById('input-height').value) / 100; // cm para m
+
+            if(w && h) {
+                const bmi = (w / (h * h)).toFixed(2);
+                let classification = '';
+
+                if(bmi < 18.5) classification = 'Abaixo do peso';
+                else if(bmi < 24.9) classification = 'Peso normal';
+                else if(bmi < 29.9) classification = 'Sobrepeso';
+                else classification = 'Obesidade';
+
+                document.getElementById('result-bmi').innerText = bmi;
+                document.getElementById('result-class').innerText = classification;
+                
+                // Atualizar peso no dashboard
+                document.getElementById('current-weight-display').innerText = w + 'kg';
+                
+                localStorage.setItem('exercitium_weight', w);
+                saveData();
+            } else {
+                alert('Preencha peso e altura corretamente.');
+            }
+        };
+
+        window.saveGoals = function() {
+            const goalW = document.getElementById('goal-weight').value;
+            if(goalW) {
+                localStorage.setItem('exercitium_goal_weight', goalW);
+                alert('Meta definida! Foco total.');
+                addXP(50); // XP por definir meta
+            }
+        };
+
+        // --- PERSISTÊNCIA DE DADOS (LOCALSTORAGE) ---
+        function saveData() {
+            const data = {
+                xp: currentXP,
+                water: waterIntake,
+                days: daysStreak,
+                workouts: workoutsCompleted
+            };
+            localStorage.setItem('exercitium_data', JSON.stringify(data));
+        }
+
+        function loadData() {
+            // Carregar Tema
+            const savedTheme = localStorage.getItem('exercitium_theme');
+            if(savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+
+            // Carregar Dados Gerais
+            const savedData = JSON.parse(localStorage.getItem('exercitium_data'));
+            if(savedData) {
+                currentXP = savedData.xp || 0;
+                waterIntake = savedData.water || 0;
+                daysStreak = savedData.days || 1;
+                workoutsCompleted = savedData.workouts || 0;
+
+                // Atualizar UI
+                document.getElementById('current-xp').innerText = currentXP;
+                document.getElementById('water-count').innerText = waterIntake;
+                document.getElementById('days-count').innerText = daysStreak;
+                document.getElementById('workouts-count').innerText = workoutsCompleted;
+                
+                // Recalcular barra e nível
+                const level = Math.floor(currentXP / 1000) + 1;
+                const xpInLevel = currentXP % 1000;
+                const percentage = (xpInLevel / 1000) * 100;
+                document.getElementById('player-level').innerText = "Nível " + level;
+                document.getElementById('xp-bar').style.width = percentage + "%";
+            }
+
+            // Carregar Peso
+            const savedWeight = localStorage.getItem('exercitium_weight');
+            if(savedWeight) {
+                document.getElementById('current-weight-display').innerText = savedWeight + 'kg';
+                document.getElementById('input-weight').value = savedWeight;
+            }
+        }
+
+    </script>
+</body>
+</html>
